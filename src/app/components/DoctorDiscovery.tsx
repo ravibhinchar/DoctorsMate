@@ -8,7 +8,7 @@ import {
   TrendingUp, BadgeCheck, Sparkles, DollarSign, Languages
 } from 'lucide-react';
 import { Button, Card, Badge, Input, cn } from './UI';
-import { ImageWithFallback } from './figma/ImageWithFallback';
+import { ImageWithFallback } from './ui/ImageWithFallback';
 
 interface Doctor {
   id: string;
@@ -169,13 +169,13 @@ export const DoctorDiscovery = ({ onSelectDoctor }: { onSelectDoctor: (doctor: D
   const filteredDoctors = MOCK_DOCTORS
     .filter(doc => {
       const matchesSearch = doc.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                          doc.specialty.toLowerCase().includes(searchQuery.toLowerCase());
-      const matchesSpecialty = selectedSpecialty === 'all' || 
-                              doc.specialty.toLowerCase().includes(selectedSpecialty);
+        doc.specialty.toLowerCase().includes(searchQuery.toLowerCase());
+      const matchesSpecialty = selectedSpecialty === 'all' ||
+        doc.specialty.toLowerCase().includes(selectedSpecialty);
       const matchesAvailability = !filters.availability || doc.availability.includes('Today');
       const matchesVerified = !filters.verified || doc.verified;
       const matchesFee = doc.consultationFee.video <= filters.maxFee;
-      
+
       return matchesSearch && matchesSpecialty && matchesAvailability && matchesVerified && matchesFee;
     })
     .sort((a, b) => {
@@ -192,13 +192,13 @@ export const DoctorDiscovery = ({ onSelectDoctor }: { onSelectDoctor: (doctor: D
       className="group"
     >
       <Card className="overflow-hidden border-2 border-slate-100 hover:border-blue-200 hover:shadow-2xl transition-all cursor-pointer rounded-3xl"
-            onClick={() => setSelectedDoctor(doctor)}>
+        onClick={() => setSelectedDoctor(doctor)}>
         <div className="p-6">
           <div className="flex gap-4 mb-6">
             <div className="relative">
               <div className="w-20 h-20 rounded-2xl overflow-hidden ring-2 ring-slate-100 group-hover:ring-blue-200 transition-all">
-                <ImageWithFallback 
-                  src={doctor.image} 
+                <ImageWithFallback
+                  src={doctor.image}
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -208,7 +208,7 @@ export const DoctorDiscovery = ({ onSelectDoctor }: { onSelectDoctor: (doctor: D
                 </div>
               )}
             </div>
-            
+
             <div className="flex-1">
               <h3 className="font-black text-lg text-slate-900 mb-1">{doctor.name}</h3>
               <p className="text-sm font-bold text-slate-500 mb-2">{doctor.specialty}</p>
@@ -290,8 +290,8 @@ export const DoctorDiscovery = ({ onSelectDoctor }: { onSelectDoctor: (doctor: D
                 className="w-full h-16 pl-14 pr-6 rounded-2xl border-2 border-slate-200 focus:border-blue-500 text-base font-bold"
               />
             </div>
-            <Button 
-              variant="outline" 
+            <Button
+              variant="outline"
               className="h-16 px-8 rounded-2xl border-2 font-black"
             >
               <Filter size={20} className="mr-2" />
@@ -384,7 +384,7 @@ export const DoctorDiscovery = ({ onSelectDoctor }: { onSelectDoctor: (doctor: D
       {/* Doctor Detail Modal */}
       {selectedDoctor && (
         <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-8"
-             onClick={() => setSelectedDoctor(null)}>
+          onClick={() => setSelectedDoctor(null)}>
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}

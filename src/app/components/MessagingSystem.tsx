@@ -7,7 +7,7 @@ import {
   User, Clock, Pin
 } from 'lucide-react';
 import { Button, Card, Badge, Input, cn } from './UI';
-import { ImageWithFallback } from './figma/ImageWithFallback';
+import { ImageWithFallback } from './ui/ImageWithFallback';
 import { toast } from 'sonner';
 
 interface Message {

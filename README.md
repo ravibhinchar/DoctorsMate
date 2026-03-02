@@ -1,11 +1,18 @@
+# DoctorsMate Web App
 
-  # (Testing)DoctorsMate Healthcare Fintech Platform (Copy)
+The complete DoctorsMate web application: A healthcare fintech platform connecting clinical precision with seamless patient financing.
 
-  This is a code bundle for (Testing)DoctorsMate Healthcare Fintech Platform (Copy). The original project is available at https://www.figma.com/design/fvenb315TRuI86sljqnORd/-Testing-DoctorsMate-Healthcare-Fintech-Platform--Copy-.
+## Setup
 
-  ## Running the code
+```bash
+npm install
+npm run dev
+```
 
-  Run `npm i` to install the dependencies.
+## Features
+- **Patient Portal:** Browse doctors, schedule appointments, and apply for smart medical financing.
+- **Doctor Portal:** Manage appointments, build treatment plans, and track patient progress.
+- **Admin Dashboard:** Oversee risk management, financials, and doctor verification.
 
-  Run `npm run dev` to start the development server.
-  
+## Architecture
+Built with React, Vite, Tailwind CSS, and `shadcn/ui` components.

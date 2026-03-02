@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { 
-  Search, Calendar, Video, FileText, CreditCard, ChevronRight, 
+import {
+  Search, Calendar, Video, FileText, CreditCard, ChevronRight,
   CheckCircle2, Camera, Upload, AlertCircle, Clock, Star,
   DollarSign, Activity, PieChart, User, Phone, MapPin,
   ArrowRight, ShieldCheck, Heart, Zap, Scan, BrainCircuit,
@@ -9,7 +9,7 @@ import {
   Info, Check, X, ArrowUpRight, Building, Landmark, Plus, Home
 } from 'lucide-react';
 import { Button, Card, Badge, Input, Stepper, cn } from './UI';
-import { ImageWithFallback } from './figma/ImageWithFallback';
+import { ImageWithFallback } from './ui/ImageWithFallback';
 
 // --- MOCK DATA ---
 const DOCTORS = [
@@ -43,9 +43,9 @@ export const LandingPage = ({ onStart, onLoginRequest }: { onStart: () => void, 
         {/* Abstract Background Elements */}
         <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-blue-100/30 rounded-full blur-[120px] -mr-96 -mt-96 animate-pulse" />
         <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-emerald-100/20 rounded-full blur-[100px] -ml-64 -mb-64" />
-        
+
         <div className="container mx-auto px-8 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center relative z-10">
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
@@ -66,18 +66,18 @@ export const LandingPage = ({ onStart, onLoginRequest }: { onStart: () => void, 
                 Access Portal
               </Button>
             </div>
-            
+
             <div className="flex items-center gap-10 pt-10 border-t border-slate-100">
               <div className="flex -space-x-4">
-                {[1,2,3,4,5].map(i => (
+                {[1, 2, 3, 4, 5].map(i => (
                   <div key={i} className="w-14 h-14 rounded-[1.25rem] border-4 border-white overflow-hidden bg-slate-100 shadow-xl shadow-slate-200">
-                    <img src={`https://i.pravatar.cc/100?u=${i+50}`} alt="User" className="w-full h-full object-cover" />
+                    <img src={`https://i.pravatar.cc/100?u=${i + 50}`} alt="User" className="w-full h-full object-cover" />
                   </div>
                 ))}
               </div>
               <div>
                 <div className="flex items-center gap-1.5 text-amber-400 mb-1.5">
-                  {[1,2,3,4,5].map(i => <Star key={i} size={14} fill="currentColor" />)}
+                  {[1, 2, 3, 4, 5].map(i => <Star key={i} size={14} fill="currentColor" />)}
                 </div>
                 <p className="text-sm font-black text-slate-900 leading-none">Trusted by 12k+ patients </p>
                 <p className="text-[10px] text-slate-400 font-black uppercase tracking-widest mt-2">Across 400+ hospitals globally</p>
@@ -97,7 +97,7 @@ export const LandingPage = ({ onStart, onLoginRequest }: { onStart: () => void, 
             </div>
 
             {/* Floating UI elements - Premium Design */}
-            <motion.div 
+            <motion.div
               animate={{ y: [0, -15, 0] }}
               transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
               className="absolute -top-10 -right-10 p-8 bg-white/90 backdrop-blur-xl rounded-[2.5rem] shadow-[0_32px_80px_-20px_rgba(0,0,0,0.1)] z-20 border border-white group cursor-default"
@@ -117,7 +117,7 @@ export const LandingPage = ({ onStart, onLoginRequest }: { onStart: () => void, 
               </div>
             </motion.div>
 
-            <motion.div 
+            <motion.div
               animate={{ y: [0, 15, 0] }}
               transition={{ duration: 5, repeat: Infinity, delay: 1, ease: "easeInOut" }}
               className="absolute -bottom-10 -left-10 p-8 bg-slate-900/95 backdrop-blur-xl rounded-[2.5rem] shadow-[0_32px_80px_-20px_rgba(15,23,42,0.4)] z-20 border border-white/10 text-white group cursor-default"
@@ -145,9 +145,9 @@ export const LandingPage = ({ onStart, onLoginRequest }: { onStart: () => void, 
 
 export const DoctorBrowsing = ({ onSelect }: { onSelect: (doc: any) => void }) => {
   const [search, setSearch] = useState('');
-  
-  const filteredDocs = DOCTORS.filter(doc => 
-    doc.name.toLowerCase().includes(search.toLowerCase()) || 
+
+  const filteredDocs = DOCTORS.filter(doc =>
+    doc.name.toLowerCase().includes(search.toLowerCase()) ||
     doc.specialty.toLowerCase().includes(search.toLowerCase())
   );
 
@@ -156,8 +156,8 @@ export const DoctorBrowsing = ({ onSelect }: { onSelect: (doc: any) => void }) =
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-10">
         <div className="max-w-2xl">
           <div className="flex items-center gap-3 mb-4">
-             <div className="w-1.5 h-8 bg-blue-600 rounded-full" />
-             <Badge className="bg-blue-50 text-blue-600 border-none px-4 py-1.5 font-black uppercase tracking-widest text-[9px]">STEP 01: DISCOVERY</Badge>
+            <div className="w-1.5 h-8 bg-blue-600 rounded-full" />
+            <Badge className="bg-blue-50 text-blue-600 border-none px-4 py-1.5 font-black uppercase tracking-widest text-[9px]">STEP 01: DISCOVERY</Badge>
           </div>
           <h2 className="text-5xl font-black text-slate-900 tracking-tighter mb-5">Find Verified Specialists</h2>
           <p className="text-slate-500 font-bold text-lg leading-relaxed">
@@ -174,30 +174,30 @@ export const DoctorBrowsing = ({ onSelect }: { onSelect: (doc: any) => void }) =
           </div>
         </Card>
       </div>
-      
+
       <div className="relative group">
         <div className="absolute left-8 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-blue-600 transition-colors">
           <Search size={28} />
         </div>
-        <Input 
-          placeholder="Search by specialty, hospital, or doctor name..." 
+        <Input
+          placeholder="Search by specialty, hospital, or doctor name..."
           className="pl-20 h-24 text-xl rounded-[2.5rem] border-none bg-white shadow-[0_12px_48px_-12px_rgba(0,0,0,0.04)] focus:shadow-[0_24px_64px_-16px_rgba(37,99,235,0.12)] transition-all duration-500 font-bold placeholder:text-slate-300"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
         <div className="absolute right-6 top-1/2 -translate-y-1/2 flex items-center gap-3 px-6 py-3 bg-slate-50 rounded-2xl border border-slate-100">
-           <Smartphone size={18} className="text-slate-400" />
-           <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Filter</span>
+          <Smartphone size={18} className="text-slate-400" />
+          <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Filter</span>
         </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
         <AnimatePresence>
           {filteredDocs.map((doc, idx) => (
-            <motion.div 
-              key={doc.id} 
-              layout 
-              initial={{ opacity: 0, y: 30 }} 
+            <motion.div
+              key={doc.id}
+              layout
+              initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9 }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
@@ -257,7 +257,7 @@ export const DoctorBrowsing = ({ onSelect }: { onSelect: (doc: any) => void }) =
 
 export const WaitingRoom = ({ onJoin }: { onJoin: () => void }) => {
   const [countdown, setCountdown] = useState(15);
-  
+
   useEffect(() => {
     if (countdown > 0) {
       const timer = setTimeout(() => setCountdown(countdown - 1), 1000);
@@ -270,30 +270,30 @@ export const WaitingRoom = ({ onJoin }: { onJoin: () => void }) => {
   return (
     <div className="flex flex-col items-center justify-center min-h-[90vh] text-center p-8 bg-white relative overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_50%,rgba(37,99,235,0.03),transparent_70%)]" />
-      
-      <motion.div 
+
+      <motion.div
         animate={{ scale: [1, 1.1, 1], rotate: [0, 5, -5, 0] }}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
         className="w-32 h-32 bg-blue-50 rounded-[2.5rem] flex items-center justify-center text-blue-600 mb-10 shadow-2xl shadow-blue-100 relative z-10"
       >
         <Video size={48} />
       </motion.div>
-      
+
       <div className="relative z-10 max-w-md">
         <h2 className="text-4xl font-black text-slate-900 mb-4 tracking-tighter leading-none">Establishing Secure Link</h2>
         <p className="text-slate-500 font-bold text-lg mb-12">
           Dr. Sarah Wilson is wrapping up a surgery. You are next in queue for the <span className="text-blue-600">Smart Consult</span>.
         </p>
-        
+
         <div className="w-full bg-slate-100 rounded-full h-3 mb-6 overflow-hidden p-0.5">
-          <motion.div 
+          <motion.div
             className="bg-blue-600 h-full rounded-full shadow-[0_0_12px_rgba(37,99,235,0.4)]"
             initial={{ width: '0%' }}
-            animate={{ width: `${((15-countdown)/15)*100}%` }}
+            animate={{ width: `${((15 - countdown) / 15) * 100}%` }}
             transition={{ ease: "linear" }}
           />
         </div>
-        
+
         <div className="flex items-center justify-between px-2">
           <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Wait Time: {countdown}s</p>
           <div className="flex items-center gap-1.5">
@@ -302,7 +302,7 @@ export const WaitingRoom = ({ onJoin }: { onJoin: () => void }) => {
           </div>
         </div>
       </div>
-      
+
       <Card className="mt-20 p-6 bg-slate-50 border-none rounded-[2rem] flex items-center gap-5 max-w-sm">
         <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-blue-600 shadow-sm">
           <Shield size={22} />
@@ -323,10 +323,10 @@ export const TeleconsultUI = ({ onFinish }: { onFinish: () => void }) => {
     <div className="h-screen bg-slate-950 flex flex-col font-sans overflow-hidden">
       <div className="flex-1 relative group">
         <ImageWithFallback src="https://images.unsplash.com/photo-1659353888242-e7c29b331c61" className="w-full h-full object-cover opacity-60 transition-opacity duration-700" />
-        
+
         {/* Dynamic Overlays */}
         <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-slate-950/80 via-transparent to-slate-950/30" />
-        
+
         <div className="absolute top-8 left-8 flex flex-col gap-5 z-20">
           <div className="p-5 bg-white/10 backdrop-blur-2xl rounded-[2rem] border border-white/20 text-white flex items-center gap-4 shadow-2xl">
             <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse shadow-[0_0_10px_rgba(239,68,68,0.8)]" />
@@ -338,7 +338,7 @@ export const TeleconsultUI = ({ onFinish }: { onFinish: () => void }) => {
 
           <AnimatePresence>
             {isAiActive && (
-              <motion.div 
+              <motion.div
                 initial={{ opacity: 0, x: -30, scale: 0.9 }}
                 animate={{ opacity: 1, x: 0, scale: 1 }}
                 exit={{ opacity: 0, x: -30, scale: 0.9 }}
@@ -356,7 +356,7 @@ export const TeleconsultUI = ({ onFinish }: { onFinish: () => void }) => {
                     <span className="text-xs font-black text-blue-200">98.4%</span>
                   </div>
                   <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-                    <motion.div 
+                    <motion.div
                       className="h-full bg-blue-400 shadow-[0_0_10px_rgba(96,165,250,0.6)]"
                       animate={{ width: ['0%', '100%'] }}
                       transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
@@ -372,45 +372,45 @@ export const TeleconsultUI = ({ onFinish }: { onFinish: () => void }) => {
         </div>
 
         <div className="absolute top-8 right-8 z-20">
-           <Badge className="bg-emerald-500 text-white border-none px-4 py-2 rounded-xl font-black text-[10px] tracking-widest shadow-xl flex items-center gap-2">
-              <Shield size={14} /> ENCRYPTED
-           </Badge>
+          <Badge className="bg-emerald-500 text-white border-none px-4 py-2 rounded-xl font-black text-[10px] tracking-widest shadow-xl flex items-center gap-2">
+            <Shield size={14} /> ENCRYPTED
+          </Badge>
         </div>
-        
+
         {/* Self View - Premium PIP */}
         <div className="absolute bottom-12 right-12 w-48 h-64 rounded-[2.5rem] bg-slate-900 border-[6px] border-white/10 overflow-hidden shadow-2xl transition-transform duration-500 hover:scale-105 cursor-pointer group/self">
           <ImageWithFallback src="https://i.pravatar.cc/300" className="w-full h-full object-cover grayscale-[0.2] group-hover/self:grayscale-0 transition-all duration-500" />
           <div className="absolute bottom-4 left-4 right-4 py-2 bg-black/40 backdrop-blur-md rounded-xl text-center">
-             <span className="text-[10px] font-black text-white uppercase tracking-widest">You (RA)</span>
+            <span className="text-[10px] font-black text-white uppercase tracking-widest">You (RA)</span>
           </div>
         </div>
 
         {/* AI Scanning Visualizer */}
         {isAiActive && (
           <div className="absolute inset-0 pointer-events-none">
-             <motion.div 
-                className="absolute left-0 right-0 h-0.5 bg-blue-400 shadow-[0_0_20px_rgba(96,165,250,1)] z-10"
-                animate={{ top: ['0%', '100%', '0%'] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-             />
-             <div className="absolute inset-0 bg-[linear-gradient(rgba(37,99,235,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(37,99,235,0.05)_1px,transparent_1px)] bg-[size:40px_40px] opacity-30" />
+            <motion.div
+              className="absolute left-0 right-0 h-0.5 bg-blue-400 shadow-[0_0_20px_rgba(96,165,250,1)] z-10"
+              animate={{ top: ['0%', '100%', '0%'] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+            />
+            <div className="absolute inset-0 bg-[linear-gradient(rgba(37,99,235,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(37,99,235,0.05)_1px,transparent_1px)] bg-[size:40px_40px] opacity-30" />
           </div>
         )}
       </div>
-      
+
       {/* Premium Call Controls */}
       <div className="px-12 py-8 bg-slate-950/90 backdrop-blur-3xl border-t border-white/5 flex items-center justify-between gap-10">
         <div className="flex items-center gap-8">
-           <div className="flex flex-col items-center gap-2">
-              <button className="w-14 h-14 rounded-2xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-all flex items-center justify-center">
-                <Smartphone size={24} />
-              </button>
-              <span className="text-[8px] font-black text-slate-500 uppercase tracking-widest">Switch</span>
-           </div>
+          <div className="flex flex-col items-center gap-2">
+            <button className="w-14 h-14 rounded-2xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-all flex items-center justify-center">
+              <Smartphone size={24} />
+            </button>
+            <span className="text-[8px] font-black text-slate-500 uppercase tracking-widest">Switch</span>
+          </div>
         </div>
 
         <div className="flex items-center gap-6">
-          <button 
+          <button
             onClick={() => setIsAiActive(!isAiActive)}
             className={cn(
               "w-20 h-20 rounded-3xl transition-all flex flex-col items-center justify-center gap-2 shadow-2xl",
@@ -427,7 +427,7 @@ export const TeleconsultUI = ({ onFinish }: { onFinish: () => void }) => {
 
           <button onClick={onFinish} className="px-12 h-20 rounded-[2.5rem] bg-rose-600 text-white font-black text-lg hover:bg-rose-500 active:scale-95 transition-all shadow-[0_20px_40px_-10px_rgba(225,29,72,0.4)] flex items-center gap-4">
             <div className="w-10 h-10 bg-white/20 rounded-2xl flex items-center justify-center rotate-[135deg]">
-               <Phone size={22} />
+              <Phone size={22} />
             </div>
             End Session
           </button>
@@ -438,13 +438,13 @@ export const TeleconsultUI = ({ onFinish }: { onFinish: () => void }) => {
         </div>
 
         <div className="w-48">
-           <div className="flex justify-between mb-2">
-              <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Volume</span>
-              <span className="text-[10px] font-black text-white">{volume}%</span>
-           </div>
-           <div className="h-1.5 bg-white/10 rounded-full overflow-hidden cursor-pointer" onClick={(e) => setVolume(Math.round((e.nativeEvent.offsetX / e.currentTarget.clientWidth) * 100))}>
-              <motion.div className="h-full bg-white rounded-full" animate={{ width: `${volume}%` }} />
-           </div>
+          <div className="flex justify-between mb-2">
+            <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Volume</span>
+            <span className="text-[10px] font-black text-white">{volume}%</span>
+          </div>
+          <div className="h-1.5 bg-white/10 rounded-full overflow-hidden cursor-pointer" onClick={(e) => setVolume(Math.round((e.nativeEvent.offsetX / e.currentTarget.clientWidth) * 100))}>
+            <motion.div className="h-full bg-white rounded-full" animate={{ width: `${volume}%` }} />
+          </div>
         </div>
       </div>
     </div>
@@ -461,8 +461,8 @@ export const TreatmentPlan = ({ onApply, initialPlan, profile }: { onApply: (pla
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-10">
         <div>
           <div className="flex items-center gap-3 mb-4">
-             <div className="w-1.5 h-8 bg-blue-600 rounded-full" />
-             <Badge variant="success" className="bg-emerald-50 text-emerald-600 border-none px-4 py-1.5 font-black uppercase tracking-widest text-[9px]">DIAGNOSIS VERIFIED</Badge>
+            <div className="w-1.5 h-8 bg-blue-600 rounded-full" />
+            <Badge variant="success" className="bg-emerald-50 text-emerald-600 border-none px-4 py-1.5 font-black uppercase tracking-widest text-[9px]">DIAGNOSIS VERIFIED</Badge>
           </div>
           <h2 className="text-5xl font-black text-slate-900 tracking-tighter mb-4">Surgery Financing Hub</h2>
           <p className="text-slate-500 font-bold text-lg leading-relaxed max-w-xl">
@@ -470,16 +470,16 @@ export const TreatmentPlan = ({ onApply, initialPlan, profile }: { onApply: (pla
           </p>
         </div>
         <Card className="p-6 bg-blue-600 text-white border-none rounded-[2.5rem] shadow-2xl shadow-blue-100 flex items-center gap-5">
-           <div className="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center backdrop-blur-md">
-              <BrainCircuit size={28} />
-           </div>
-           <div>
-              <p className="text-[10px] font-black opacity-80 uppercase tracking-widest">AI Report Status</p>
-              <p className="text-sm font-black tracking-tight leading-none mt-1">100% Approval <br /> Confidence</p>
-           </div>
+          <div className="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center backdrop-blur-md">
+            <BrainCircuit size={28} />
+          </div>
+          <div>
+            <p className="text-[10px] font-black opacity-80 uppercase tracking-widest">AI Report Status</p>
+            <p className="text-sm font-black tracking-tight leading-none mt-1">100% Approval <br /> Confidence</p>
+          </div>
         </Card>
       </div>
-      
+
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
         <div className="lg:col-span-2 space-y-8">
           <Card className="p-10 bg-white border-none shadow-[0_32px_80px_-20px_rgba(0,0,0,0.05)] rounded-[3rem] overflow-hidden group">
@@ -493,12 +493,12 @@ export const TreatmentPlan = ({ onApply, initialPlan, profile }: { onApply: (pla
                 <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-2">All-Inclusive Package</p>
               </div>
             </div>
-            
+
             <div className="space-y-6 mb-12">
               {[
-                { label: 'Pre-surgery Tests', val: `₹${(cost * 0.125).toLocaleString(undefined, {maximumFractionDigits: 0})}`, icon: <Activity size={16} /> },
-                { label: 'Surgical Procedure & Implant', val: `₹${(cost * 0.70).toLocaleString(undefined, {maximumFractionDigits: 0})}`, icon: <Zap size={16} /> },
-                { label: 'Hospital Stay (3 Days)', val: `₹${(cost * 0.175).toLocaleString(undefined, {maximumFractionDigits: 0})}`, icon: <Home size={16} /> },
+                { label: 'Pre-surgery Tests', val: `₹${(cost * 0.125).toLocaleString(undefined, { maximumFractionDigits: 0 })}`, icon: <Activity size={16} /> },
+                { label: 'Surgical Procedure & Implant', val: `₹${(cost * 0.70).toLocaleString(undefined, { maximumFractionDigits: 0 })}`, icon: <Zap size={16} /> },
+                { label: 'Hospital Stay (3 Days)', val: `₹${(cost * 0.175).toLocaleString(undefined, { maximumFractionDigits: 0 })}`, icon: <Home size={16} /> },
               ].map((item, i) => (
                 <div key={i} className="flex items-center justify-between p-5 bg-slate-50/50 hover:bg-slate-50 transition-colors rounded-[1.5rem] border border-transparent hover:border-slate-100 group/item">
                   <div className="flex items-center gap-4">
@@ -519,7 +519,7 @@ export const TreatmentPlan = ({ onApply, initialPlan, profile }: { onApply: (pla
                 </h4>
                 <div className="grid grid-cols-4 gap-4 mb-10">
                   {[6, 12, 18, 24].map(t => (
-                    <button 
+                    <button
                       key={t}
                       onClick={() => setTenure(t)}
                       className={cn(
@@ -532,7 +532,7 @@ export const TreatmentPlan = ({ onApply, initialPlan, profile }: { onApply: (pla
                     </button>
                   ))}
                 </div>
-                
+
                 <div className="flex flex-col sm:flex-row justify-between items-center gap-6 p-8 bg-white/5 backdrop-blur-xl rounded-[2rem] border border-white/10">
                   <div>
                     <p className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] mb-2">Monthly EMI</p>
@@ -550,33 +550,33 @@ export const TreatmentPlan = ({ onApply, initialPlan, profile }: { onApply: (pla
         </div>
 
         <div className="space-y-8">
-           <Card className="p-8 bg-gradient-to-br from-emerald-500 to-emerald-600 text-white border-none rounded-[2.5rem] shadow-2xl shadow-emerald-100 relative overflow-hidden group">
-              <div className="relative z-10">
-                 <div className="w-16 h-16 bg-white/20 rounded-[1.5rem] flex items-center justify-center backdrop-blur-md mb-6 shadow-xl group-hover:scale-110 transition-transform duration-500">
-                    <ShieldCheck size={32} />
-                 </div>
-                 <h4 className="text-2xl font-black tracking-tight mb-4 leading-tight">Instant Approval Priority</h4>
-                 <p className="text-sm font-bold text-emerald-50/80 leading-relaxed mb-8">
-                    Your AI diagnostic report has cleared you for <span className="text-white">priority financing</span>. No manual review needed.
-                 </p>
-                 <div className="flex items-center gap-3 p-4 bg-white/10 rounded-2xl border border-white/20">
-                    <BrainCircuit size={18} className="text-emerald-200" />
-                    <span className="text-[10px] font-black uppercase tracking-widest">AI Confidence: 98.4%</span>
-                 </div>
+          <Card className="p-8 bg-gradient-to-br from-emerald-500 to-emerald-600 text-white border-none rounded-[2.5rem] shadow-2xl shadow-emerald-100 relative overflow-hidden group">
+            <div className="relative z-10">
+              <div className="w-16 h-16 bg-white/20 rounded-[1.5rem] flex items-center justify-center backdrop-blur-md mb-6 shadow-xl group-hover:scale-110 transition-transform duration-500">
+                <ShieldCheck size={32} />
               </div>
-              <div className="absolute -right-20 -bottom-20 w-80 h-80 bg-white/5 rounded-full blur-[100px] pointer-events-none" />
-           </Card>
-
-           <Button size="lg" className="w-full h-24 rounded-[2.5rem] bg-slate-900 text-white font-black text-xl hover:bg-slate-800 shadow-2xl active:scale-95 transition-all group" onClick={() => onApply({ cost, tenure, emi })}>
-              Activate Financing <ArrowRight size={24} className="ml-3 group-hover:translate-x-2 transition-transform" />
-           </Button>
-           
-           <div className="p-8 bg-blue-50/50 rounded-[2.5rem] border border-blue-100 text-center">
-              <p className="text-xs font-black text-blue-600 uppercase tracking-widest mb-2">Platform Guarantee</p>
-              <p className="text-[10px] font-bold text-slate-400 leading-relaxed uppercase tracking-tighter">
-                Funds disbursed to hospital within 2 minutes of final activation.
+              <h4 className="text-2xl font-black tracking-tight mb-4 leading-tight">Instant Approval Priority</h4>
+              <p className="text-sm font-bold text-emerald-50/80 leading-relaxed mb-8">
+                Your AI diagnostic report has cleared you for <span className="text-white">priority financing</span>. No manual review needed.
               </p>
-           </div>
+              <div className="flex items-center gap-3 p-4 bg-white/10 rounded-2xl border border-white/20">
+                <BrainCircuit size={18} className="text-emerald-200" />
+                <span className="text-[10px] font-black uppercase tracking-widest">AI Confidence: 98.4%</span>
+              </div>
+            </div>
+            <div className="absolute -right-20 -bottom-20 w-80 h-80 bg-white/5 rounded-full blur-[100px] pointer-events-none" />
+          </Card>
+
+          <Button size="lg" className="w-full h-24 rounded-[2.5rem] bg-slate-900 text-white font-black text-xl hover:bg-slate-800 shadow-2xl active:scale-95 transition-all group" onClick={() => onApply({ cost, tenure, emi })}>
+            Activate Financing <ArrowRight size={24} className="ml-3 group-hover:translate-x-2 transition-transform" />
+          </Button>
+
+          <div className="p-8 bg-blue-50/50 rounded-[2.5rem] border border-blue-100 text-center">
+            <p className="text-xs font-black text-blue-600 uppercase tracking-widest mb-2">Platform Guarantee</p>
+            <p className="text-[10px] font-bold text-slate-400 leading-relaxed uppercase tracking-tighter">
+              Funds disbursed to hospital within 2 minutes of final activation.
+            </p>
+          </div>
         </div>
       </div>
     </div>
@@ -599,7 +599,7 @@ export const LoanApplication = ({ onSuccess, profile }: { onSuccess: () => void,
       <div className="mb-12">
         <Stepper steps={steps} current={step} />
       </div>
-      
+
       <div className="flex-1 flex flex-col justify-center">
         <AnimatePresence mode="wait">
           <motion.div
@@ -619,38 +619,38 @@ export const LoanApplication = ({ onSuccess, profile }: { onSuccess: () => void,
                   <h3 className="text-5xl font-black text-slate-900 tracking-tighter mb-4 leading-none text-center mx-auto">Loan Final Consent</h3>
                   <p className="text-slate-500 font-bold text-lg max-w-lg mx-auto">Confirm your 0% EMI plan and authorize the disbursement to <span className="text-slate-900">Apollo Hospitals</span>.</p>
                 </div>
-                
+
                 <div className="space-y-8 p-10 bg-white rounded-[3rem] shadow-[0_32px_80px_-20px_rgba(0,0,0,0.05)] border border-slate-50">
-                   <div className="flex justify-between items-center pb-6 border-b border-slate-50">
-                      <div>
-                        <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Borrower Name</p>
-                        <p className="text-lg font-black text-slate-900">{displayName}</p>
-                      </div>
-                      <div className="text-right">
-                        <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">KYC Status</p>
-                        <Badge className="bg-emerald-50 text-emerald-600 border-none px-3 py-1 font-black text-[9px]">VERIFIED</Badge>
-                      </div>
-                   </div>
-                   <div className="grid grid-cols-2 gap-8 pt-2">
-                      <div className="space-y-4">
-                        <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Treatment Plan</p>
-                        <div className="flex items-center gap-3">
-                           <div className="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center">
-                              <Activity size={20} />
-                           </div>
-                           <p className="text-sm font-black text-slate-900">Knee Replacement</p>
+                  <div className="flex justify-between items-center pb-6 border-b border-slate-50">
+                    <div>
+                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Borrower Name</p>
+                      <p className="text-lg font-black text-slate-900">{displayName}</p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">KYC Status</p>
+                      <Badge className="bg-emerald-50 text-emerald-600 border-none px-3 py-1 font-black text-[9px]">VERIFIED</Badge>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-8 pt-2">
+                    <div className="space-y-4">
+                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Treatment Plan</p>
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center">
+                          <Activity size={20} />
                         </div>
+                        <p className="text-sm font-black text-slate-900">Knee Replacement</p>
                       </div>
-                      <div className="space-y-4">
-                        <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Hospital</p>
-                        <div className="flex items-center gap-3">
-                           <div className="w-10 h-10 bg-slate-50 text-slate-400 rounded-xl flex items-center justify-center">
-                              <Building size={20} />
-                           </div>
-                           <p className="text-sm font-black text-slate-900">Apollo, Bengaluru</p>
+                    </div>
+                    <div className="space-y-4">
+                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Hospital</p>
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 bg-slate-50 text-slate-400 rounded-xl flex items-center justify-center">
+                          <Building size={20} />
                         </div>
+                        <p className="text-sm font-black text-slate-900">Apollo, Bengaluru</p>
                       </div>
-                   </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             )}
@@ -658,78 +658,78 @@ export const LoanApplication = ({ onSuccess, profile }: { onSuccess: () => void,
             {step === 1 && (
               <div className="space-y-12 text-center">
                 <div className="w-32 h-32 bg-blue-50 text-blue-600 rounded-[2.5rem] flex items-center justify-center mx-auto shadow-2xl shadow-blue-50 relative">
-                   <Smartphone size={56} />
-                   <motion.div 
+                  <Smartphone size={56} />
+                  <motion.div
                     animate={{ scale: [1, 1.2, 1], opacity: [1, 0.5, 1] }}
                     transition={{ repeat: Infinity, duration: 2 }}
                     className="absolute -top-2 -right-2 w-10 h-10 bg-emerald-500 text-white rounded-full flex items-center justify-center border-4 border-white"
-                   >
-                     <Check size={20} strokeWidth={3} />
-                   </motion.div>
+                  >
+                    <Check size={20} strokeWidth={3} />
+                  </motion.div>
                 </div>
                 <div>
-                   <h3 className="text-4xl font-black text-slate-900 tracking-tighter mb-4 leading-none">Security Handshake</h3>
-                   <p className="text-slate-500 font-bold text-lg max-w-sm mx-auto leading-relaxed">We've sent a 6-digit secure code to <span className="text-slate-900">{profile?.phone || '+91 98*** **210'}</span> to verify this activation.</p>
+                  <h3 className="text-4xl font-black text-slate-900 tracking-tighter mb-4 leading-none">Security Handshake</h3>
+                  <p className="text-slate-500 font-bold text-lg max-w-sm mx-auto leading-relaxed">We've sent a 6-digit secure code to <span className="text-slate-900">{profile?.phone || '+91 98*** **210'}</span> to verify this activation.</p>
                 </div>
                 <div className="flex justify-center gap-4">
-                   {[1,2,3,4,5,6].map(i => (
-                     <div key={i} className="w-14 h-20 bg-slate-50 border border-slate-100 rounded-2xl flex items-center justify-center text-2xl font-black text-slate-900 shadow-inner">
-                        {i === 1 ? '5' : i === 2 ? '0' : ''}
-                        {i > 2 && <div className="w-2 h-2 bg-slate-300 rounded-full" />}
-                     </div>
-                   ))}
+                  {[1, 2, 3, 4, 5, 6].map(i => (
+                    <div key={i} className="w-14 h-20 bg-slate-50 border border-slate-100 rounded-2xl flex items-center justify-center text-2xl font-black text-slate-900 shadow-inner">
+                      {i === 1 ? '5' : i === 2 ? '0' : ''}
+                      {i > 2 && <div className="w-2 h-2 bg-slate-300 rounded-full" />}
+                    </div>
+                  ))}
                 </div>
               </div>
             )}
 
             {step === 2 && (
-               <div className="space-y-12">
-                  <div className="text-center">
-                    <h3 className="text-4xl font-black text-slate-900 tracking-tighter mb-4 leading-none">E-Mandate Setup</h3>
-                    <p className="text-slate-500 font-bold text-lg max-w-sm mx-auto leading-relaxed">Setup auto-repayment from your primary bank account for a seamless 0% EMI experience.</p>
+              <div className="space-y-12">
+                <div className="text-center">
+                  <h3 className="text-4xl font-black text-slate-900 tracking-tighter mb-4 leading-none">E-Mandate Setup</h3>
+                  <p className="text-slate-500 font-bold text-lg max-w-sm mx-auto leading-relaxed">Setup auto-repayment from your primary bank account for a seamless 0% EMI experience.</p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  <Card className="p-8 bg-blue-600 text-white border-none rounded-[3rem] shadow-2xl relative overflow-hidden group">
+                    <div className="relative z-10">
+                      <Landmark size={32} className="mb-6 opacity-60" />
+                      <h4 className="text-xl font-black mb-1">HDFC Bank</h4>
+                      <p className="text-xs font-bold text-blue-100 uppercase tracking-widest">Savings Account</p>
+                      <p className="text-2xl font-black mt-8 tracking-[0.2em]">**** 8921</p>
+                    </div>
+                    <div className="absolute right-6 top-6">
+                      <CheckCircle2 size={24} className="text-white" />
+                    </div>
+                    <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-white/10 rounded-full blur-3xl" />
+                  </Card>
+
+                  <div className="p-8 rounded-[3rem] border-2 border-dashed border-slate-100 bg-slate-50/50 flex flex-col items-center justify-center gap-4 group hover:border-blue-400 hover:bg-white transition-all cursor-pointer">
+                    <div className="w-14 h-14 bg-white rounded-2xl shadow-sm flex items-center justify-center text-slate-300 group-hover:text-blue-600 transition-all">
+                      <Plus size={28} />
+                    </div>
+                    <p className="text-xs font-black text-slate-400 uppercase tracking-widest">Add Another Account</p>
                   </div>
-                  
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                     <Card className="p-8 bg-blue-600 text-white border-none rounded-[3rem] shadow-2xl relative overflow-hidden group">
-                        <div className="relative z-10">
-                           <Landmark size={32} className="mb-6 opacity-60" />
-                           <h4 className="text-xl font-black mb-1">HDFC Bank</h4>
-                           <p className="text-xs font-bold text-blue-100 uppercase tracking-widest">Savings Account</p>
-                           <p className="text-2xl font-black mt-8 tracking-[0.2em]">**** 8921</p>
-                        </div>
-                        <div className="absolute right-6 top-6">
-                           <CheckCircle2 size={24} className="text-white" />
-                        </div>
-                        <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-white/10 rounded-full blur-3xl" />
-                     </Card>
-                     
-                     <div className="p-8 rounded-[3rem] border-2 border-dashed border-slate-100 bg-slate-50/50 flex flex-col items-center justify-center gap-4 group hover:border-blue-400 hover:bg-white transition-all cursor-pointer">
-                        <div className="w-14 h-14 bg-white rounded-2xl shadow-sm flex items-center justify-center text-slate-300 group-hover:text-blue-600 transition-all">
-                           <Plus size={28} />
-                        </div>
-                        <p className="text-xs font-black text-slate-400 uppercase tracking-widest">Add Another Account</p>
-                     </div>
-                  </div>
-               </div>
+                </div>
+              </div>
             )}
 
             {step === 3 && (
-               <div className="text-center space-y-10 py-10">
-                  <div className="relative inline-block">
-                     <div className="w-40 h-40 bg-slate-900 rounded-[3.5rem] flex items-center justify-center text-white mx-auto shadow-[0_40px_100px_-20px_rgba(15,23,42,0.3)]">
-                        <Zap size={64} className="text-blue-400 animate-pulse" />
-                     </div>
-                     <motion.div 
-                        animate={{ rotate: 360 }}
-                        transition={{ repeat: Infinity, duration: 20, ease: "linear" }}
-                        className="absolute -inset-4 border border-dashed border-slate-200 rounded-full pointer-events-none" 
-                     />
+              <div className="text-center space-y-10 py-10">
+                <div className="relative inline-block">
+                  <div className="w-40 h-40 bg-slate-900 rounded-[3.5rem] flex items-center justify-center text-white mx-auto shadow-[0_40px_100px_-20px_rgba(15,23,42,0.3)]">
+                    <Zap size={64} className="text-blue-400 animate-pulse" />
                   </div>
-                  <div>
-                     <h3 className="text-4xl font-black text-slate-900 tracking-tighter mb-4 leading-none">Ready for Disbursal</h3>
-                     <p className="text-slate-500 font-bold text-lg max-w-sm mx-auto leading-relaxed">One final click to authorize ₹1,20,000 for your <span className="text-slate-900 font-black">Life-Changing Surgery</span>.</p>
-                  </div>
-               </div>
+                  <motion.div
+                    animate={{ rotate: 360 }}
+                    transition={{ repeat: Infinity, duration: 20, ease: "linear" }}
+                    className="absolute -inset-4 border border-dashed border-slate-200 rounded-full pointer-events-none"
+                  />
+                </div>
+                <div>
+                  <h3 className="text-4xl font-black text-slate-900 tracking-tighter mb-4 leading-none">Ready for Disbursal</h3>
+                  <p className="text-slate-500 font-bold text-lg max-w-sm mx-auto leading-relaxed">One final click to authorize ₹1,20,000 for your <span className="text-slate-900 font-black">Life-Changing Surgery</span>.</p>
+                </div>
+              </div>
             )}
           </motion.div>
         </AnimatePresence>
@@ -749,8 +749,8 @@ export const SuccessScreen = ({ onDashboard }: { onDashboard: () => void }) => {
   return (
     <div className="min-h-[90vh] flex flex-col items-center justify-center p-8 text-center bg-white relative overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_50%,rgba(16,185,129,0.05),transparent_70%)]" />
-      
-      <motion.div 
+
+      <motion.div
         initial={{ scale: 0, rotate: -45 }}
         animate={{ scale: 1, rotate: 0 }}
         transition={{ type: "spring", damping: 12, stiffness: 100 }}
@@ -758,34 +758,34 @@ export const SuccessScreen = ({ onDashboard }: { onDashboard: () => void }) => {
       >
         <Check size={64} strokeWidth={4} />
       </motion.div>
-      
+
       <div className="relative z-10 max-w-xl">
         <h2 className="text-6xl font-black text-slate-900 mb-6 tracking-tighter leading-none">Disbursed Successfully</h2>
         <p className="text-slate-500 font-bold text-xl mb-12">
           Funds have been securely transferred to <span className="text-slate-900 font-black">Apollo Hospitals</span>. Your medical journey starts now.
         </p>
-        
+
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-12">
-           <Card className="p-8 bg-slate-50 border-none rounded-[2.5rem] text-left">
-              <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Loan Reference</p>
-              <p className="text-lg font-black text-slate-900 tracking-tight">#L-9024-Verified</p>
-           </Card>
-           <Card className="p-8 bg-slate-50 border-none rounded-[2.5rem] text-left">
-              <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">First EMI</p>
-              <p className="text-lg font-black text-slate-900 tracking-tight">March 15, 2026</p>
-           </Card>
+          <Card className="p-8 bg-slate-50 border-none rounded-[2.5rem] text-left">
+            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Loan Reference</p>
+            <p className="text-lg font-black text-slate-900 tracking-tight">#L-9024-Verified</p>
+          </Card>
+          <Card className="p-8 bg-slate-50 border-none rounded-[2.5rem] text-left">
+            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">First EMI</p>
+            <p className="text-lg font-black text-slate-900 tracking-tight">March 15, 2026</p>
+          </Card>
         </div>
 
         <div className="flex flex-col sm:flex-row gap-5">
           <Button size="lg" className="flex-1 h-20 rounded-[2rem] font-black text-lg bg-blue-600 text-white shadow-2xl shadow-blue-200 group" onClick={onDashboard}>
-             Go to Patient Portal <LayoutDashboard size={22} className="ml-3 group-hover:scale-110 transition-transform" />
+            Go to Patient Portal <LayoutDashboard size={22} className="ml-3 group-hover:scale-110 transition-transform" />
           </Button>
           <Button variant="outline" size="lg" className="h-20 rounded-[2rem] px-10 border-2 border-slate-100 bg-white text-slate-500 font-black hover:bg-slate-50 transition-all">
-             Download Receipt
+            Download Receipt
           </Button>
         </div>
       </div>
-      
+
       {/* Abstract Success Particles */}
       {[...Array(6)].map((_, i) => (
         <motion.div

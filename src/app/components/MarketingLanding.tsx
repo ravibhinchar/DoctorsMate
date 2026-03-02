@@ -1,15 +1,16 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { 
+import {
   ArrowRight, Activity, ShieldCheck, Users, User,
-  DollarSign, Sparkles, BrainCircuit, Shield, 
+  DollarSign, Sparkles, BrainCircuit, Shield,
   Video, FileText, CheckCircle2, TrendingUp,
   LayoutDashboard, Zap, Lock, Globe, ClipboardCheck,
   CreditCard, PieChart, Landmark, HeartPulse,
   Clock, Award
 } from 'lucide-react';
 import { Button, Card, Badge, cn } from './UI';
-import { ImageWithFallback } from './figma/ImageWithFallback';
+import { ImageWithFallback } from './ui/ImageWithFallback';
+import { toast } from 'sonner';
 
 const BentoCard = ({ children, className, delay = 0 }: { children: React.ReactNode, className?: string, delay?: number }) => (
   <motion.div
@@ -26,14 +27,14 @@ const BentoCard = ({ children, className, delay = 0 }: { children: React.ReactNo
   </motion.div>
 );
 
-export const MarketingLanding = ({ 
-  onStart, 
-  onLoginRequest, 
-  onStartOnboarding 
-}: { 
-  onStart: () => void, 
-  onLoginRequest: () => void, 
-  onStartOnboarding: () => void 
+export const MarketingLanding = ({
+  onStart,
+  onLoginRequest,
+  onStartOnboarding
+}: {
+  onStart: () => void,
+  onLoginRequest: () => void,
+  onStartOnboarding: () => void
 }) => {
   return (
     <div className="min-h-screen bg-[#FDFDFF] font-sans selection:bg-blue-600 selection:text-white overflow-x-hidden">
@@ -51,10 +52,10 @@ export const MarketingLanding = ({
           </div>
           <span className="text-xl font-black tracking-tighter text-slate-900">DoctorsMate<span className="text-blue-600">.</span></span>
         </div>
-        
+
         <div className="hidden lg:flex items-center gap-2 p-1 bg-slate-100/50 rounded-2xl border border-slate-200/50 backdrop-blur-md">
           {['Ecosystem', 'Verification', 'Financing', 'Security'].map(item => (
-            <button key={item} className="px-5 py-2 text-[10px] font-black text-slate-500 uppercase tracking-widest hover:text-slate-900 hover:bg-white rounded-xl transition-all cursor-pointer">{item}</button>
+            <button key={item} onClick={() => toast.success(`Navigating to ${item}...`)} className="px-5 py-2 text-[10px] font-black text-slate-500 uppercase tracking-widest hover:text-slate-900 hover:bg-white rounded-xl transition-all cursor-pointer">{item}</button>
           ))}
         </div>
 
@@ -87,7 +88,7 @@ export const MarketingLanding = ({
               <p className="text-xl md:text-2xl text-slate-500 mb-14 leading-relaxed max-w-2xl mx-auto font-bold tracking-tight">
                 The only unified platform connecting surgical excellence with 0% interest medical financing.
               </p>
-              
+
               <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
                 <Button size="lg" onClick={onStart} className="w-full sm:w-auto rounded-full px-12 h-20 text-base font-black bg-slate-900 text-white shadow-2xl shadow-slate-200 hover:bg-slate-800 hover:-translate-y-1 transition-all group">
                   Book 1:1 Consult <ArrowRight size={20} className="ml-3 group-hover:translate-x-1 transition-transform" />
@@ -203,8 +204,8 @@ export const MarketingLanding = ({
                   <ImageWithFallback src="https://images.unsplash.com/photo-1576091160550-2173dba999ef" className="w-full aspect-square object-cover" />
                   <div className="absolute top-8 left-8 p-6 bg-white/90 backdrop-blur-xl rounded-3xl shadow-xl border border-white/50 max-w-[200px]">
                     <div className="flex items-center gap-3 mb-2">
-                       <Activity className="text-blue-600" size={20} />
-                       <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">Recovery Step</span>
+                      <Activity className="text-blue-600" size={20} />
+                      <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">Recovery Step</span>
                     </div>
                     <p className="text-xs font-black text-slate-900 uppercase">Consultation Complete</p>
                   </div>
@@ -217,7 +218,7 @@ export const MarketingLanding = ({
         {/* Surgeon Ecosystem Highlight */}
         <section className="py-32 bg-slate-950 text-white relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(37,99,235,0.15),transparent_50%)]" />
-          
+
           <div className="container mx-auto px-8 relative z-10">
             <div className="max-w-3xl mb-24">
               <h2 className="text-5xl md:text-7xl font-black tracking-tighter mb-8 leading-[0.9]">The Operating Room<br /></h2>
@@ -228,20 +229,20 @@ export const MarketingLanding = ({
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
               {[
-                { 
-                  icon: Video, 
-                  title: "Clinical Connect", 
-                  desc: "Ultra-low latency HD teleconsultation with encrypted medical file sharing." 
+                {
+                  icon: Video,
+                  title: "Clinical Connect",
+                  desc: "Ultra-low latency HD teleconsultation with encrypted medical file sharing."
                 },
-                { 
-                  icon: BrainCircuit, 
-                  title: "Dentifrice AI", 
-                  desc: "Automated diagnostic reports and procedure risk assessments in real-time." 
+                {
+                  icon: BrainCircuit,
+                  title: "Dentifrice AI",
+                  desc: "Automated diagnostic reports and procedure risk assessments in real-time."
                 },
-                { 
-                  icon: FileText, 
-                  title: "Smart Billing", 
-                  desc: "Generate itemized treatment plans that convert instantly into EMI options." 
+                {
+                  icon: FileText,
+                  title: "Smart Billing",
+                  desc: "Generate itemized treatment plans that convert instantly into EMI options."
                 }
               ].map((feature, i) => (
                 <div key={i} className="p-10 rounded-[3rem] bg-white/5 border border-white/5 hover:bg-white/10 transition-all duration-500 group">
@@ -255,20 +256,20 @@ export const MarketingLanding = ({
             </div>
 
             <div className="mt-20 pt-20 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-12">
-               <div className="flex items-center gap-10">
-                  <div className="text-center">
-                    <h5 className="text-4xl font-black mb-1 tracking-tighter">12k+</h5>
-                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-blue-500">Procedures Funded</p>
-                  </div>
-                  <div className="w-px h-12 bg-white/10" />
-                  <div className="text-center">
-                    <h5 className="text-4xl font-black mb-1 tracking-tighter">₹150Cr+</h5>
-                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-blue-500">Capital Disbursed</p>
-                  </div>
-               </div>
-               <Button onClick={onStartOnboarding} className="w-full md:w-auto h-16 px-12 rounded-2xl bg-white text-slate-950 font-black text-xs uppercase tracking-[0.2em] hover:bg-slate-100 transition-all shadow-2xl shadow-white/5">
-                 Join the Network
-               </Button>
+              <div className="flex items-center gap-10">
+                <div className="text-center">
+                  <h5 className="text-4xl font-black mb-1 tracking-tighter">12k+</h5>
+                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-blue-500">Procedures Funded</p>
+                </div>
+                <div className="w-px h-12 bg-white/10" />
+                <div className="text-center">
+                  <h5 className="text-4xl font-black mb-1 tracking-tighter">₹150Cr+</h5>
+                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-blue-500">Capital Disbursed</p>
+                </div>
+              </div>
+              <Button onClick={onStartOnboarding} className="w-full md:w-auto h-16 px-12 rounded-2xl bg-white text-slate-950 font-black text-xs uppercase tracking-[0.2em] hover:bg-slate-100 transition-all shadow-2xl shadow-white/5">
+                Join the Network
+              </Button>
             </div>
           </div>
         </section>
@@ -277,59 +278,59 @@ export const MarketingLanding = ({
         <section className="py-32 bg-[#FDFDFF]">
           <div className="container mx-auto px-8">
             <div className="bg-white rounded-[4rem] border border-slate-100 p-16 md:p-24 shadow-sm relative overflow-hidden">
-               <div className="absolute top-0 right-0 w-96 h-96 bg-blue-50 rounded-full blur-[120px] -mr-48 -mt-48 opacity-60" />
-               
-               <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 relative z-10">
-                  <div className="lg:col-span-7 space-y-10">
-                    <Badge className="bg-slate-900 text-white border-none px-4 py-1 font-black text-[9px] uppercase tracking-widest">Compliance First</Badge>
-                    <h3 className="text-5xl md:text-6xl font-black text-slate-900 tracking-tighter leading-none">
-                      Fintech security for <br />
-                      <span className="text-blue-600">medical intimacy.</span>
-                    </h3>
-                    <p className="text-xl text-slate-500 font-bold leading-relaxed max-w-xl">
-                      We treat your health data like bank-grade assets. DoctorsMate is HIPAA, PCI-DSS, and GDPR compliant from the ground up.
-                    </p>
-                    <div className="flex flex-wrap gap-4">
-                      {[
-                        { icon: Lock, label: "AES-256 Encryption" },
-                        { icon: Shield, label: "SOC 2 Type II" },
-                        { icon: Globe, label: "Global Standards" }
-                      ].map((item, i) => (
-                        <div key={i} className="flex items-center gap-3 px-6 py-4 bg-slate-50 rounded-2xl border border-slate-100 group hover:border-blue-200 transition-all">
-                          <item.icon size={18} className="text-blue-600" />
-                          <span className="text-[10px] font-black text-slate-900 uppercase tracking-widest">{item.label}</span>
-                        </div>
-                      ))}
+              <div className="absolute top-0 right-0 w-96 h-96 bg-blue-50 rounded-full blur-[120px] -mr-48 -mt-48 opacity-60" />
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 relative z-10">
+                <div className="lg:col-span-7 space-y-10">
+                  <Badge className="bg-slate-900 text-white border-none px-4 py-1 font-black text-[9px] uppercase tracking-widest">Compliance First</Badge>
+                  <h3 className="text-5xl md:text-6xl font-black text-slate-900 tracking-tighter leading-none">
+                    Fintech security for <br />
+                    <span className="text-blue-600">medical intimacy.</span>
+                  </h3>
+                  <p className="text-xl text-slate-500 font-bold leading-relaxed max-w-xl">
+                    We treat your health data like bank-grade assets. DoctorsMate is HIPAA, PCI-DSS, and GDPR compliant from the ground up.
+                  </p>
+                  <div className="flex flex-wrap gap-4">
+                    {[
+                      { icon: Lock, label: "AES-256 Encryption" },
+                      { icon: Shield, label: "SOC 2 Type II" },
+                      { icon: Globe, label: "Global Standards" }
+                    ].map((item, i) => (
+                      <div key={i} className="flex items-center gap-3 px-6 py-4 bg-slate-50 rounded-2xl border border-slate-100 group hover:border-blue-200 transition-all">
+                        <item.icon size={18} className="text-blue-600" />
+                        <span className="text-[10px] font-black text-slate-900 uppercase tracking-widest">{item.label}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="lg:col-span-5 flex flex-col justify-center">
+                  <div className="p-8 bg-slate-50 rounded-[3rem] border border-slate-100 space-y-8">
+                    <div className="space-y-2">
+                      <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-widest text-slate-400">
+                        <span>Security Status</span>
+                        <span className="text-emerald-500">ACTIVE</span>
+                      </div>
+                      <div className="h-2 w-full bg-slate-200 rounded-full overflow-hidden">
+                        <motion.div
+                          initial={{ width: 0 }}
+                          whileInView={{ width: '100%' }}
+                          transition={{ duration: 1.5 }}
+                          className="h-full bg-emerald-500"
+                        />
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-4 p-5 bg-white rounded-2xl shadow-sm border border-slate-100">
+                      <div className="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center">
+                        <ShieldCheck size={20} />
+                      </div>
+                      <div className="flex-1">
+                        <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Audited By</p>
+                        <p className="text-sm font-black text-slate-900">CyberTrust Global</p>
+                      </div>
                     </div>
                   </div>
-                  <div className="lg:col-span-5 flex flex-col justify-center">
-                    <div className="p-8 bg-slate-50 rounded-[3rem] border border-slate-100 space-y-8">
-                       <div className="space-y-2">
-                         <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-widest text-slate-400">
-                           <span>Security Status</span>
-                           <span className="text-emerald-500">ACTIVE</span>
-                         </div>
-                         <div className="h-2 w-full bg-slate-200 rounded-full overflow-hidden">
-                           <motion.div 
-                            initial={{ width: 0 }}
-                            whileInView={{ width: '100%' }}
-                            transition={{ duration: 1.5 }}
-                            className="h-full bg-emerald-500" 
-                           />
-                         </div>
-                       </div>
-                       <div className="flex items-center gap-4 p-5 bg-white rounded-2xl shadow-sm border border-slate-100">
-                          <div className="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center">
-                            <ShieldCheck size={20} />
-                          </div>
-                          <div className="flex-1">
-                            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Audited By</p>
-                            <p className="text-sm font-black text-slate-900">CyberTrust Global</p>
-                          </div>
-                       </div>
-                    </div>
-                  </div>
-               </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -341,7 +342,7 @@ export const MarketingLanding = ({
               <h2 className="text-4xl md:text-5xl font-black text-slate-900 tracking-tighter mb-6">Honest care. <span className="text-blue-600">Zero surprises.</span></h2>
               <p className="text-lg text-slate-500 font-bold">We’ve removed the complexity from medical billing. What you see is exactly what you pay.</p>
             </div>
-            
+
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
               {[
                 { label: 'Booking Fee', value: '₹0', desc: 'No charge for consultation booking.' },
@@ -397,7 +398,7 @@ export const MarketingLanding = ({
                 </div>
               </div>
             </div>
-            
+
             <div className="pt-10 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center gap-6">
               <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">© 2026 DoctorsMate Fintech Pvt Ltd. Bengaluru, India.</p>
               <div className="flex gap-6">
@@ -411,7 +412,7 @@ export const MarketingLanding = ({
       </main>
 
       {/* Modern Floating CTA */}
-      <motion.div 
+      <motion.div
         initial={{ y: 100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 1, duration: 0.8 }}
@@ -419,14 +420,14 @@ export const MarketingLanding = ({
       >
         <div className="bg-slate-900/90 backdrop-blur-2xl rounded-full p-2 border border-white/10 shadow-2xl flex items-center justify-between">
           <div className="hidden sm:flex items-center gap-4 pl-6">
-             <div className="flex -space-x-3">
-               {[1,2,3].map(i => (
-                 <div key={i} className="w-9 h-9 rounded-full border-2 border-slate-900 overflow-hidden">
-                   <ImageWithFallback src={`https://i.pravatar.cc/150?u=user${i}`} />
-                 </div>
-               ))}
-             </div>
-             <p className="text-white text-[9px] font-black uppercase tracking-widest">12k+ Active Users</p>
+            <div className="flex -space-x-3">
+              {[1, 2, 3].map(i => (
+                <div key={i} className="w-9 h-9 rounded-full border-2 border-slate-900 overflow-hidden">
+                  <ImageWithFallback src={`https://i.pravatar.cc/150?u=user${i}`} />
+                </div>
+              ))}
+            </div>
+            <p className="text-white text-[9px] font-black uppercase tracking-widest">12k+ Active Users</p>
           </div>
           <div className="flex gap-2 w-full sm:w-auto">
             <Button variant="ghost" onClick={onLoginRequest} className="flex-1 sm:flex-none h-14 px-8 rounded-full text-white font-black text-[10px] uppercase tracking-widest hover:bg-white/10 transition-all">Portal</Button>
